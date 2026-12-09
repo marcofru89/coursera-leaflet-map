@@ -1,0 +1,34 @@
+
+---
+title: "Discover Rome: A Leaflet Map"
+date: "December 9, 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: flatly
+---
+
+## Explore the Eternal City
+
+This interactive map highlights five famous landmarks in Rome, Italy.
+Click on a marker to discover each location.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(leaflet)
+
+places <- data.frame(
+  name = c("Colosseum", "Trevi Fountain", "Pantheon",
+           "Piazza Navona", "St. Peter's Basilica"),
+  lat = c(41.8902, 41.9009, 41.8986, 41.8992, 41.9022),
+  lng = c(12.4922, 12.4833, 12.4769, 12.4731, 12.4539)
+)
+
+leaflet(places) %>%
+  addProviderTiles(providers$OpenStreetMap.HOT) %>%
+  setView(lng = 12.475, lat = 41.898, zoom = 13) %>%
+  addMarkers(lng = ~lng, lat = ~lat,
+             popup = ~name, label = ~name) %>%
+  addScaleBar(position = "bottomleft")
+```
+
+*Created with R Markdown, Leaflet and OpenStreetMap.*
